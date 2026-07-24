@@ -51,7 +51,7 @@ export default async function ProductDetailPage({
           <Thumb brand={p.brand} name={p.name} image={p.image} soldout={!p.stock} />
         </div>
         <div className="detail-info">
-          <div className="brand">
+          <div className="brand-line">
             {p.brand}{" "}
             {badges.map((b) => (
               <span key={b} className={`badge badge-${b.toLowerCase()}`}>

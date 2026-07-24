@@ -32,9 +32,12 @@ export default function AdminLoginPage() {
   return (
     <div className="admin-login-wrap">
       <form className="admin-login-box" onSubmit={handleSubmit}>
-        <div className="logo" style={{ marginBottom: 20 }}>
-          JS<span>TOOL</span>
-          <em>관리자</em>
+        <div className="brand" style={{ marginBottom: 20 }}>
+          <span className="mark">JS</span>
+          <span>
+            <b>JSTOOL</b>
+            <span className="sub">ADMIN CONSOLE</span>
+          </span>
         </div>
         <div className="form-field">
           <label>관리자 비밀번호</label>
