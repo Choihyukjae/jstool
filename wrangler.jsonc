@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jstool",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  }
+  // DB는 PlanetScale 사용 (schema.sql을 PlanetScale 콘솔에서 실행)
+  // 운영 시크릿은 `wrangler secret put <이름>`으로 등록:
+  //   DATABASE_HOST, DATABASE_USERNAME, DATABASE_PASSWORD,
+  //   ADMIN_PASSWORD, ADMIN_SECRET, INICIS_MID, INICIS_SIGN_KEY, SITE_URL
+}
