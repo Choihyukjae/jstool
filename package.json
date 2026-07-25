@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@planetscale/database": "^1.20.1",
-    "next": "^15.3.3",
+    "next": "15.5.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
@@ -21,7 +21,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "typescript": "^5",
-    "vercel": "^37.6.0",
+    "vercel": "^47.0.4",
     "wrangler": "^4.20.0"
   }
 }
