@@ -35,3 +35,4 @@ export default async function OrderFailPage({
     </div>
   );
 }
+export const runtime = "edge";

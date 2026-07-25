@@ -61,3 +61,4 @@ export default async function AdminInquiriesPage() {
     </>
   );
 }
+export const runtime = "edge";

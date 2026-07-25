@@ -1,8 +1,8 @@
 import { connect, type Connection, type ExecutedQuery } from "@planetscale/database";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { getRequestContext } from "@cloudflare/next-on-pages";
 
 export function getEnv(): CloudflareEnv {
-  return getCloudflareContext().env as CloudflareEnv;
+  return getRequestContext().env as CloudflareEnv;
 }
 
 export function getDB(): Connection {

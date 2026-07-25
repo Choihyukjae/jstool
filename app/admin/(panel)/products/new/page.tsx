@@ -10,3 +10,4 @@ export default function AdminProductNewPage() {
     </>
   );
 }
+export const runtime = "edge";

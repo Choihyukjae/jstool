@@ -22,3 +22,4 @@ export async function PATCH(
   await updateInquiryStatus(Number(id), status);
   return NextResponse.json({ ok: true });
 }
+export const runtime = "edge";

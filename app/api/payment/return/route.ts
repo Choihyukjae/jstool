@@ -88,3 +88,4 @@ function htmlRedirect(url: string): Response {
 </body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
+export const runtime = "edge";

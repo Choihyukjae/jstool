@@ -24,3 +24,4 @@ export async function POST(req: NextRequest) {
   const items = await getOrderItems(Number(order.id));
   return NextResponse.json({ ok: true, order, items });
 }
+export const runtime = "edge";

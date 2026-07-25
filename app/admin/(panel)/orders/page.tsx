@@ -132,3 +132,4 @@ export default async function AdminOrdersPage({
     </>
   );
 }
+export const runtime = "edge";

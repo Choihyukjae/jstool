@@ -6,3 +6,4 @@ export async function POST() {
   res.cookies.set(ADMIN_COOKIE, "", { path: "/", maxAge: 0 });
   return res;
 }
+export const runtime = "edge";

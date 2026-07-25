@@ -4,9 +4,10 @@ Next.js 15 (App Router) 기반 산업공구 쇼핑몰. Cloudflare에 배포하�
 
 ## 기술 스택
 
-- **프론트/백엔드**: Next.js 15 + TypeScript (App Router, Server Components)
-- **배포**: Cloudflare Workers — `@opennextjs/cloudflare` (Cloudflare 공식 Next.js 어댑터)
-- **DB**: PlanetScale (MySQL) — `@planetscale/database` 서버리스 드라이버 (HTTP 기반, 엣지 호환)
+- **프론트/백엔드**: Next.js 15 + TypeScript (App Router, 동적 라우트는 Edge 런타임)
+- **배포**: Cloudflare Pages — `@cloudflare/next-on-pages` 어댑터
+- **DB**: PlanetScale (MySQL) — `@planetscale/database` 서버리스 드라이버 (HTTP 기반, 엣지 호환).
+  접속 정보 미설정 시 자동으로 가데이터(메모리) 모드로 동작
 - **결제**: KG이니시스 표준결제(INIStdPay) + 무통장입금
 
 ## 주요 기능
@@ -36,23 +37,27 @@ npm run dev        # http://localhost:3000
 
 관리자: http://localhost:3000/admin (비밀번호는 `.dev.vars`의 `ADMIN_PASSWORD`, 기본 admin1234)
 
-### 3. Cloudflare 배포
+### 3. Cloudflare Pages 배포 (Git 연동)
 
-```bash
-# 시크릿 등록 (최초 1회)
-npx wrangler secret put DATABASE_HOST
-npx wrangler secret put DATABASE_USERNAME
-npx wrangler secret put DATABASE_PASSWORD
-npx wrangler secret put ADMIN_PASSWORD      # 강력한 비밀번호로!
-npx wrangler secret put ADMIN_SECRET        # 긴 랜덤 문자열
-npx wrangler secret put INICIS_MID          # 키 발급 전엔 INIpayTest
-npx wrangler secret put INICIS_SIGN_KEY     # 테스트: SU5JTElURV9UUklQTEVERVNfS0VZU1RS
-npx wrangler secret put SITE_URL            # https://js-tool.co.kr
+Pages 프로젝트 → Settings → Build & deployments:
 
-npm run deploy
-```
+| 항목 | 값 |
+|---|---|
+| Build command | `npx @cloudflare/next-on-pages@1` |
+| Build output directory | `.vercel/output/static` |
 
-배포 후 Cloudflare 대시보드에서 Custom Domain으로 `js-tool.co.kr` 연결 (DNS를 Cloudflare로 이전).
+Settings → Functions → Compatibility flags에 `nodejs_compat` 추가 (Production/Preview 모두).
+
+환경변수는 Settings → Variables and Secrets에 등록:
+`ADMIN_PASSWORD`, `ADMIN_SECRET`(긴 랜덤 문자열), `SITE_URL`(배포 주소),
+그리고 PlanetScale 준비되면 `DATABASE_HOST/USERNAME/PASSWORD`,
+이니시스 키 나오면 `INICIS_MID`, `INICIS_SIGN_KEY`.
+
+이후 `git push`마다 자동 배포. CLI 배포는 `npm run deploy` (wrangler 로그인 필요).
+Custom Domain에서 `js-tool.co.kr` 연결 (DNS를 Cloudflare로 이전).
+
+> 참고: 로컬 Windows에서 `npm run pages:build`는 심볼릭 링크 권한 문제로 실패할 수
+> 있습니다(어댑터의 알려진 Windows 한계). Pages CI(리눅스)에서는 정상 빌드됩니다.
 
 ### 4. KG이니시스 실키 적용
 

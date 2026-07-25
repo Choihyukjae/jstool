@@ -108,3 +108,4 @@ export default async function ProductDetailPage({
     </div>
   );
 }
+export const runtime = "edge";

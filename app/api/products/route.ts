@@ -8,3 +8,4 @@ export async function GET(req: NextRequest) {
   const products = await getProductsByIds(ids);
   return NextResponse.json({ products });
 }
+export const runtime = "edge";

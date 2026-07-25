@@ -42,3 +42,4 @@ export async function DELETE(
   await deleteProduct(id);
   return NextResponse.json({ ok: true });
 }
+export const runtime = "edge";

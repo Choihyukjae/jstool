@@ -25,3 +25,4 @@ export async function POST(req: NextRequest) {
   await createProduct(p);
   return NextResponse.json({ ok: true, id: p.id });
 }
+export const runtime = "edge";

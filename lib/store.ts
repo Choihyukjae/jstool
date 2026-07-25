@@ -4,15 +4,14 @@
  * ※ 가데이터 모드의 주문/문의는 서버 메모리에만 저장되어 재시작 시 사라진다.
  */
 
-import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { query, queryOne, exec } from "./db";
+import { query, queryOne, exec, getEnv } from "./db";
 import type { Product, Order, OrderItem, Inquiry } from "./types";
 import type { ProductInput } from "./product-validate";
 import { SEED_PRODUCTS } from "./seed-products";
 
 export function isMockMode(): boolean {
   try {
-    const env = getCloudflareContext().env as CloudflareEnv;
+    const env = getEnv();
     return !env.DATABASE_USERNAME || env.DATABASE_USERNAME === "REPLACE_ME";
   } catch {
     return true;
