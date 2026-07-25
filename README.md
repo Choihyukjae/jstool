@@ -63,7 +63,7 @@ Custom Domain에서 `js-tool.co.kr` 연결 (DNS를 Cloudflare로 이전).
 
 키 발급 후 `INICIS_MID`, `INICIS_SIGN_KEY` 시크릿만 교체하면 됩니다.
 이니시스 상점관리자에서 **결제 도메인 등록**(js-tool.co.kr)도 필요합니다.
-`lib/inicis.ts`의 서명 필드는 최신 연동 가이드와 대조 확인하세요.
+`lib/inicis.ts`의 서명 필드는 최신 연동 가이드와 대조 확인하세요.ㅇㅇ
 
 ## 구조
 
